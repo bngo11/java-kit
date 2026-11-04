@@ -7,12 +7,13 @@ inherit java-vm-2
 DESCRIPTION="Prebuilt Java JRE binaries provided by Eclipse Temurin"
 HOMEPAGE="https://adoptium.net"
 SRC_URI="
-	amd64? ( https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u502-b07/OpenJDK8U-jre_x64_linux_hotspot_8u502b07.tar.gz -> OpenJDK8U-jre_x64_linux_hotspot_8u502b07.tar.gz )
-	ppc64? ( https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u502-b07/OpenJDK8U-jre_ppc64le_linux_hotspot_8u502b07.tar.gz -> OpenJDK8U-jre_ppc64le_linux_hotspot_8u502b07.tar.gz )
-	arm64? ( https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u502-b07/OpenJDK8U-jre_aarch64_linux_hotspot_8u502b07.tar.gz -> OpenJDK8U-jre_aarch64_linux_hotspot_8u502b07.tar.gz )"
+	amd64? ( https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u504-b01/OpenJDK8U-jre_x64_linux_hotspot_8u504b01.tar.gz -> OpenJDK8U-jre_x64_linux_hotspot_8u504b01.tar.gz )
+	arm64? ( https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u504-b01/OpenJDK8U-jre_aarch64_linux_hotspot_8u504b01.tar.gz -> OpenJDK8U-jre_aarch64_linux_hotspot_8u504b01.tar.gz )
+	ppc64? ( https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u504-b01/OpenJDK8U-jre_ppc64le_linux_hotspot_8u504b01.tar.gz -> OpenJDK8U-jre_ppc64le_linux_hotspot_8u504b01.tar.gz )
+	arm? ( https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u504-b01/OpenJDK8U-jre_arm_linux_hotspot_8u504b01.tar.gz -> OpenJDK8U-jre_arm_linux_hotspot_8u504b01.tar.gz )"
 
 LICENSE="GPL-2-with-classpath-exception"
-KEYWORDS="-* amd64 arm64 ppc64"
+KEYWORDS="-* amd64 arm arm64 ppc64"
 SLOT="$(ver_cut 1)"
 IUSE="alsa cups headless-awt selinux"
 
@@ -37,7 +38,7 @@ RDEPEND="
 RESTRICT="preserve-libs splitdebug"
 QA_PREBUILT="*"
 
-S="${WORKDIR}/jdk8u502-b07-jre"
+S="${WORKDIR}/jdk8u504-b01-jre"
 
 src_install() {
 	local dest="/opt/${P}"
